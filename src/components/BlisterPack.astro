@@ -1,0 +1,83 @@
+---
+// The hero centerpiece: the app presented as a collectible blister-pack toy.
+import LedBoard from "./LedBoard.astro";
+
+const specs = [
+  { k: "LED MATRIX", v: "40 × 5" },
+  { k: "CUSTOM PAGES", v: "× 3" },
+  { k: "FRAMES / SLOT", v: "1–300" },
+  { k: "DATA UPLOADED", v: "ZERO" },
+];
+---
+<div class="relative mx-auto w-full max-w-[23rem] select-none">
+  <!-- hang tab + punch hole -->
+  <div class="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-[60%]">
+    <div class="flex h-7 w-20 items-center justify-center rounded-t-lg border border-edge-strong border-b-0 bg-surface-2">
+      <span class="hole h-3 w-9 rounded-full border border-edge-strong bg-bg"></span>
+    </div>
+  </div>
+
+  <!-- backer card -->
+  <div
+    class="relative overflow-hidden rounded-[1.4rem] border border-edge-strong bg-surface px-5 pb-5 pt-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),10px_10px_0_rgba(0,0,0,0.45),0_44px_80px_-28px_rgba(0,0,0,0.9)]"
+    style="background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 9px 9px;"
+  >
+    <!-- holo corner -->
+    <span class="pointer-events-none absolute -right-9 -top-9 h-20 w-20 rotate-45 bg-gradient-to-br from-magenta via-purple to-cyan opacity-70"></span>
+
+    <!-- header -->
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="font-display text-xl leading-none tracking-wide">
+          <span class="duotone">CYBER</span><span class="text-ink">BOARD</span>
+        </div>
+        <div class="mt-1.5 font-sans text-[10px] uppercase tracking-[0.34em] text-muted">
+          Config Merger · Series 01
+        </div>
+      </div>
+      <!-- starburst seal -->
+      <div class="relative -mt-1 grid h-14 w-14 shrink-0 place-items-center">
+        <span class="starburst absolute inset-0"></span>
+        <span class="relative text-center font-display text-[9px] leading-[1.05] text-bg">FREE<br />OPEN<br />SRC</span>
+      </div>
+    </div>
+
+    <!-- blister bubble (glossy dome over the live product) -->
+    <div
+      class="relative mt-4 overflow-hidden rounded-2xl border border-edge-strong bg-bg/70 p-4"
+      style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -34px 60px rgba(0,0,0,0.45);"
+    >
+      <span class="pointer-events-none absolute -left-3 -top-8 h-28 w-2/3 rotate-[18deg] rounded-full bg-white/10 blur-md"></span>
+      <div class="mb-2 flex items-center justify-between text-[10px] uppercase tracking-[0.25em] text-faint">
+        <span>Custom LED · live</span>
+        <span class="text-lime">● REC</span>
+      </div>
+      <LedBoard cols={20} rows={5} class="gap-[3px]" />
+      <div class="mt-3 flex items-center justify-between text-[10px] uppercase tracking-widest text-muted">
+        <span>Pages 5 · 6 · 7</span>
+        <span><span class="text-magenta">●</span> <span class="text-cyan">●</span> <span class="text-purple">●</span></span>
+      </div>
+    </div>
+
+    <!-- spec callouts -->
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      {specs.map((s) => (
+        <div class="rounded-lg border border-edge bg-surface-2 px-2.5 py-1.5">
+          <div class="text-[9px] uppercase tracking-widest text-faint">{s.k}</div>
+          <div class="font-display text-sm text-ink">{s.v}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- barcode + small print -->
+    <div class="mt-4 flex items-end justify-between gap-3">
+      <p class="max-w-[10.5rem] text-[8px] uppercase leading-snug text-faint">
+        Contains pure RGB. Not a choking hazard. May cause sudden urge to rebind every key.
+      </p>
+      <div class="text-right">
+        <div class="barcode ml-auto"></div>
+        <div class="mt-1 font-mono text-[9px] tracking-widest text-muted">R4·400507</div>
+      </div>
+    </div>
+  </div>
+</div>

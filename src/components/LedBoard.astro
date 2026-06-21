@@ -1,0 +1,28 @@
+---
+// The animated 40×5 (scalable) CYBERBOARD R4 custom-LED matrix, full RGB.
+// Deterministic colour + diagonal wave delay — no client JS.
+interface Props {
+  cols?: number;
+  rows?: number;
+  class?: string;
+}
+const { cols = 20, rows = 5, class: cls = "" } = Astro.props;
+const colors = ["m", "c", "p", "a", "l"];
+const cells = Array.from({ length: cols * rows }, (_, i) => {
+  const col = i % cols;
+  const row = Math.floor(i / cols);
+  return {
+    color: colors[(col * 3 + row * 7) % colors.length],
+    delay: ((col + row) % 12) * 110,
+  };
+});
+---
+<div
+  class={`grid w-full ${cls}`}
+  style={`grid-template-columns: repeat(${cols}, minmax(0, 1fr));`}
+  aria-hidden="true"
+>
+  {cells.map((c) => (
+    <span class={`led-cell ${c.color} aspect-square`} style={`animation-delay:${c.delay}ms`}></span>
+  ))}
+</div>

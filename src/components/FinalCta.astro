@@ -1,0 +1,31 @@
+---
+import { WEB_APP, GUI_REPO } from "../consts";
+import Icon from "./Icon.astro";
+import LedBoard from "./LedBoard.astro";
+---
+<section class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+  <div class="relative overflow-hidden rounded-[2rem] border border-edge-strong bg-surface px-6 py-14 text-center sm:px-12 sm:py-20">
+    <div class="pointer-events-none absolute inset-0 -z-10 opacity-30">
+      <LedBoard cols={40} rows={5} class="gap-[3px]" />
+    </div>
+    <div class="pointer-events-none absolute inset-0 -z-10" style="background: radial-gradient(60% 70% at 50% 40%, rgba(177,91,255,0.25), transparent 70%);"></div>
+
+    <span class="sticker inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-amber">
+      <Icon name="bolt" class="h-3.5 w-3.5" /> Free forever
+    </span>
+    <h2 class="mx-auto mt-5 max-w-3xl font-display text-4xl leading-[0.95] text-ink sm:text-6xl">
+      READY TO <span class="duotone glow-magenta">UNBOX</span> IT?
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-base text-muted">
+      No account. No upload. No catch. Open the app and merge your first light show in a minute.
+    </p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href={WEB_APP} target="_blank" rel="noopener" class="btn-cta flex w-full items-center justify-center gap-2 rounded-xl px-7 py-4 text-base sm:w-auto cursor-pointer">
+        Launch web app <Icon name="arrow" class="h-5 w-5" />
+      </a>
+      <a href={GUI_REPO} target="_blank" rel="noopener" class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl px-7 py-4 text-base sm:w-auto cursor-pointer">
+        <Icon name="star" class="h-5 w-5" /> Star on GitHub
+      </a>
+    </div>
+  </div>
+</section>

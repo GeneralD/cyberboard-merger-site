@@ -1,0 +1,70 @@
+---
+import Icon from "./Icon.astro";
+import LedBoard from "./LedBoard.astro";
+
+const small = [
+  { icon: "eye", color: "text-cyan", title: "Live preview", body: "Watch every frame animate before you commit — exactly what your keyboard plays back." },
+  { icon: "film", color: "text-purple", title: "Frame fusion", body: "Concatenate frames across sources, 1–300 per slot, with real-time limit validation." },
+  { icon: "key", color: "text-amber", title: "Keeps your keymap", body: "Fn layers, macros and every non-LED setting are preserved from your base config." },
+  { icon: "globe", color: "text-magenta", title: "13 languages", body: "Fully internationalized UI, auto-detecting your language out of the box." },
+];
+---
+<section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+  <div class="mb-10 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="font-display text-xs uppercase tracking-[0.3em] text-cyan">What's inside</span>
+      <h2 class="mt-2 font-display text-3xl text-ink sm:text-5xl">EVERYTHING<br class="hidden sm:block" /> IN THE PACK</h2>
+    </div>
+    <p class="max-w-sm text-sm text-muted">No add-ons, no upsells, no DLC. One open-source tool that does the whole merge.</p>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-3 lg:[grid-template-rows:auto_auto]">
+    <!-- showcase tile (tall) -->
+    <article class="dogear card-edge halftone relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 lg:row-span-2">
+      <div>
+        <div class="mb-4 inline-flex rounded-xl border border-edge bg-surface-2 p-3 text-magenta">
+          <Icon name="layers" class="h-6 w-6" />
+        </div>
+        <h3 class="font-display text-xl tracking-wide text-ink">Multi-file slot mapping</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Pull LED animation pages from as many config files as you want into the three
+          custom slots — mix, match and fuse without touching raw JSON.
+        </p>
+      </div>
+      <div class="mt-6 rounded-xl border border-edge-strong bg-bg/70 p-3">
+        <div class="mb-2 flex items-center justify-between text-[10px] uppercase tracking-widest text-faint">
+          <span>Slots 1 · 2 · 3</span><span class="text-lime">● live</span>
+        </div>
+        <LedBoard cols={14} rows={5} class="gap-[3px]" />
+      </div>
+    </article>
+
+    <!-- small tiles -->
+    {small.map((f) => (
+      <article class="card-edge group rounded-2xl p-5 transition-transform hover:-translate-y-1">
+        <div class={`mb-4 inline-flex rounded-xl border border-edge bg-surface-2 p-3 ${f.color}`}>
+          <Icon name={f.icon} class="h-6 w-6" />
+        </div>
+        <h3 class="font-display text-lg tracking-wide text-ink">{f.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{f.body}</p>
+      </article>
+    ))}
+
+    <!-- wide "100% local" banner -->
+    <article class="card-edge halftone relative flex flex-col items-start gap-4 overflow-hidden rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between lg:col-span-2">
+      <span class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rotate-45 bg-gradient-to-br from-lime to-cyan opacity-20"></span>
+      <div class="flex items-center gap-4">
+        <div class="inline-flex shrink-0 rounded-xl border border-edge bg-surface-2 p-3 text-lime">
+          <Icon name="shield" class="h-7 w-7" />
+        </div>
+        <div>
+          <h3 class="font-display text-xl tracking-wide text-ink">100% local · zero upload</h3>
+          <p class="mt-1 text-sm leading-relaxed text-muted">
+            Everything runs in your browser, desktop app or terminal. Your configs never leave your machine.
+          </p>
+        </div>
+      </div>
+      <span class="sticker shrink-0 rounded-full px-3 py-1 font-display text-[11px] uppercase tracking-widest text-lime">No cloud</span>
+    </article>
+  </div>
+</section>

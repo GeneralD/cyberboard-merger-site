@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+import { SITE_URL, PRODUCT } from "../consts";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PRODUCT} — Remix your CYBERBOARD R4 LED animations`,
+  description = "A collectible-grade tool to merge and remix CYBERBOARD R4 LED animations. Mix custom LED pages from multiple config files — in your browser, on your desktop, or in your terminal. Free & open source.",
+} = Astro.props;
+
+const ogImage = new URL("/og.png", SITE_URL).href;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Icons / PWA -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ff2d8e" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={PRODUCT} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fonts: Russo One (display) + Chakra Petch (body/HUD) + JetBrains Mono (code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Russo+One&display=swap"
+    />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <slot />
+    <div class="scanlines" aria-hidden="true"></div>
+  </body>
+</html>

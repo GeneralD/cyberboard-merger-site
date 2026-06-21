@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────
+   Cyberboard Merger — design tokens
+   ui-ux-pro-max: "Vibrant & Block-based" × "Retro-Futurism / synthwave".
+   It's an RGB gaming keyboard → the site is full-spectrum neon (synthwave
+   magenta · cyan · purple, amber spark), art-pop & energetic but
+   grid-disciplined and legible. Energy-drink loud, gallery-clean.
+   ─────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-bg: #07060f;
+  --color-bg-2: #0b0918;
+  --color-surface: #110e22;
+  --color-surface-2: #16122c;
+  --color-edge: #261f44;
+  --color-edge-strong: #3a2f63;
+
+  /* full-spectrum RGB-keyboard palette */
+  --color-magenta: #ff2d8e;     /* lead — hot pink */
+  --color-cyan: #19e3ff;        /* lead — electric cyan */
+  --color-purple: #b15bff;      /* lead — electric purple */
+  --color-amber: #ffb020;       /* energy-drink spark */
+  --color-lime: #58ff5a;        /* the LEDs, now one voice among many */
+
+  --color-ink: #f4f2ff;
+  --color-muted: #a7a3c4;
+  --color-faint: #6a6590;
+
+  --font-display: "Russo One", "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  --font-sans: "Chakra Petch", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ── Base ── */
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+::selection { background: rgb(255 45 142 / 0.4); color: #fff; }
+
+/* ── Ambient backdrop: spectrum glows + tech grid + CRT scanlines ── */
+.backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(52rem 38rem at 80% -8%, rgb(255 45 142 / 0.22), transparent 60%),
+    radial-gradient(48rem 40rem at 6% 4%, rgb(25 227 255 / 0.18), transparent 58%),
+    radial-gradient(42rem 36rem at 48% 112%, rgb(177 91 255 / 0.18), transparent 60%),
+    linear-gradient(180deg, var(--color-bg), var(--color-bg-2));
+}
+.backdrop::before { content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 12%, black, transparent 80%);
+}
+/* CRT scanlines — kept subtle so text stays crisp */
+.scanlines { position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / 0.14) 2px 3px);
+  mix-blend-mode: multiply; opacity: 0.5;
+}
+
+/* ── LED matrix hero (the 40×5 CYBERBOARD R4 custom-LED grid, full RGB) ── */
+.led-cell { border-radius: 2px; background: var(--color-edge);
+  animation: led-wave 2.8s ease-in-out infinite; will-change: opacity; }
+.led-cell.m { --lit: var(--color-magenta); }
+.led-cell.c { --lit: var(--color-cyan); }
+.led-cell.p { --lit: var(--color-purple); }
+.led-cell.a { --lit: var(--color-amber); }
+.led-cell.l { --lit: var(--color-lime); }
+@keyframes led-wave {
+  0%, 100% { opacity: 0.12; box-shadow: none; }
+  45% { opacity: 1; background: var(--lit, var(--color-magenta)); box-shadow: 0 0 8px var(--lit, var(--color-magenta)); }
+}
+
+/* ── Type treatments ── */
+.duotone {
+  background: linear-gradient(100deg, var(--color-magenta), var(--color-purple) 46%, var(--color-cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glow-magenta { text-shadow: 0 0 28px rgb(255 45 142 / 0.55); }
+.glow-cyan { text-shadow: 0 0 28px rgb(25 227 255 / 0.5); }
+
+/* Glitch — only the hero word, restrained (two thin chromatic ghosts) */
+.glitch { position: relative; }
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+  clip-path: inset(0); opacity: 0.85;
+}
+.glitch::before { color: var(--color-cyan);    animation: glitch-x 3.6s steps(2, end) infinite; }
+.glitch::after  { color: var(--color-magenta); animation: glitch-y 4.2s steps(2, end) infinite; }
+@keyframes glitch-x {
+  0%, 92%, 100% { transform: translate(0); clip-path: inset(0 0 100% 0); }
+  93% { transform: translate(-2px, -1px); clip-path: inset(0 0 58% 0); }
+  96% { transform: translate(2px, 1px);   clip-path: inset(30% 0 20% 0); }
+}
+@keyframes glitch-y {
+  0%, 90%, 100% { transform: translate(0); clip-path: inset(100% 0 0 0); }
+  91% { transform: translate(2px, 1px);   clip-path: inset(60% 0 0 0); }
+  94% { transform: translate(-2px, -1px); clip-path: inset(20% 0 40% 0); }
+}
+
+/* ── Stickers / badges / blocks (art-pop) ── */
+.sticker { border: 1.5px solid var(--color-edge-strong); background: var(--color-surface);
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.6), 0 8px 20px -8px rgb(0 0 0 / 0.6); }
+
+/* Depth system: lit top edge (inset highlight) + layered ambient/contact shadow.
+   Reads as a physical card lifting off the page. Deepens + lifts on hover. */
+.card-edge {
+  border: 1px solid var(--color-edge);
+  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 2px 6px -2px rgb(0 0 0 / 0.5),
+    0 18px 40px -22px rgb(0 0 0 / 0.75);
+}
+.card-edge:hover {
+  border-color: var(--color-edge-strong);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    0 4px 10px -2px rgb(0 0 0 / 0.55),
+    0 28px 56px -22px rgb(0 0 0 / 0.85);
+}
+
+.btn-cta { background: var(--color-magenta); color: #1a0210; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 0 0 1px rgb(255 45 142 / 0.45), 0 14px 38px -12px rgb(255 45 142 / 0.75); }
+.btn-cta:hover { background: #ff4f9f; transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 0 1px rgb(255 45 142 / 0.65), 0 18px 50px -10px rgb(255 45 142 / 0.95); }
+.btn-cta:active { transform: translateY(0); }
+.btn-ghost { border: 1px solid var(--color-edge-strong); color: var(--color-ink); background: rgb(255 255 255 / 0.02);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 10px 26px -16px rgb(0 0 0 / 0.7); }
+.btn-ghost:hover { border-color: var(--color-cyan); color: var(--color-cyan); transform: translateY(-1px); }
+
+/* Packaging parts — starburst seal & printed barcode */
+.starburst {
+  background: conic-gradient(from 0deg, #ffd45e, var(--color-amber), #ffce5a, var(--color-amber), #ffd45e);
+  clip-path: polygon(50% 0, 60% 18%, 79% 12%, 74% 32%, 95% 35%, 80% 50%, 95% 65%, 74% 68%, 79% 88%, 60% 82%, 50% 100%, 40% 82%, 21% 88%, 26% 68%, 5% 65%, 20% 50%, 5% 35%, 26% 32%, 21% 12%, 40% 18%);
+}
+.barcode {
+  height: 26px; width: 88px;
+  background: repeating-linear-gradient(90deg,
+    var(--color-ink) 0 2px, transparent 2px 3px,
+    var(--color-ink) 3px 5px, transparent 5px 6px,
+    var(--color-ink) 6px 7px, transparent 7px 10px);
+}
+.hole { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.8); }
+
+/* Holographic foil — iridescent shifting gradient (dividers, badges, foil text) */
+.holo {
+  background-image: linear-gradient(100deg, #ff2d8e, #ffb020, #58ff5a, #19e3ff, #b15bff, #ff2d8e);
+  background-size: 300% 100%;
+  animation: holo-shift 9s linear infinite;
+}
+.holo-text {
+  background-image: linear-gradient(100deg, #ff2d8e, #ffb020, #58ff5a, #19e3ff, #b15bff, #ff2d8e);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: holo-shift 9s linear infinite;
+}
+@keyframes holo-shift { to { background-position: 300% 0; } }
+
+/* Halftone dot texture (print/comic feel) */
+.halftone {
+  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1.4px);
+  background-size: 10px 10px;
+}
+
+/* Registration / crop marks (printer's marks) */
+.cross { position: relative; display: inline-block; width: 12px; height: 12px; opacity: 0.7; }
+.cross::before, .cross::after { content: ""; position: absolute; background: var(--color-faint); }
+.cross::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); }
+.cross::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
+
+/* Perforated tear edge */
+.perf {
+  background-image: radial-gradient(circle, var(--color-bg) 38%, transparent 40%);
+  background-size: 14px 14px; background-position: center;
+  background-repeat: repeat-x;
+}
+
+/* Dog-ear fold (peeling sticker corner) */
+.dogear { position: relative; }
+.dogear::after {
+  content: ""; position: absolute; right: 0; top: 0; width: 0; height: 0;
+  border-style: solid; border-width: 0 18px 18px 0;
+  border-color: transparent var(--color-edge-strong) transparent transparent;
+}
+
+/* ── Marquee ticker (streetwear/esports energy) ── */
+.marquee { overflow: hidden; }
+.marquee__track { display: inline-flex; white-space: nowrap; animation: marquee 24s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+a, input[type="button"], button {
+  transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;
+}
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .led-cell { animation: none; opacity: 0.42; }
+  .glitch::before, .glitch::after { animation: none; opacity: 0; }
+  .marquee__track { animation: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

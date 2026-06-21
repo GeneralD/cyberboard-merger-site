@@ -1,0 +1,69 @@
+---
+import { WEB_APP, GUI_REPO, CLI_REPO, PRODUCT } from "../consts";
+import Icon from "./Icon.astro";
+
+const cols = [
+  {
+    head: "Use it",
+    links: [
+      { label: "Web app", href: WEB_APP },
+      { label: "Desktop (GUI source)", href: GUI_REPO },
+      { label: "Terminal (CLI source)", href: CLI_REPO },
+    ],
+  },
+  {
+    head: "Source",
+    links: [
+      { label: "miaomerge — GUI", href: GUI_REPO },
+      { label: "angrymiao — CLI/TUI", href: CLI_REPO },
+    ],
+  },
+];
+---
+<footer class="border-t border-edge">
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <a href="#top" class="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="" width="28" height="28" class="h-7 w-7" />
+          <span class="font-display text-base">
+            <span class="duotone">CYBER</span><span class="text-ink">BOARD</span>
+            <span class="text-muted"> MERGER</span>
+          </span>
+        </a>
+        <p class="mt-3 max-w-sm text-sm text-muted">
+          A community-built, open-source toolkit for merging CYBERBOARD R4 LED animations.
+          Mix the best from every config and make the board yours.
+        </p>
+      </div>
+
+      {cols.map((c) => (
+        <nav aria-label={c.head}>
+          <h3 class="font-display text-xs uppercase tracking-[0.25em] text-faint">{c.head}</h3>
+          <ul class="mt-3 space-y-2">
+            {c.links.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener" class="text-sm text-muted hover:text-ink">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-edge pt-6 sm:flex-row sm:items-center">
+      <p class="text-xs leading-relaxed text-faint">
+        Open source. Community project — not affiliated with or endorsed by Angry Miao.<br class="hidden sm:block" />
+        CYBERBOARD is a trademark of its respective owner.
+      </p>
+      <div class="flex items-center gap-3">
+        <a href={GUI_REPO} target="_blank" rel="noopener" aria-label="GUI on GitHub" class="rounded-lg border border-edge p-2 text-muted hover:border-cyan hover:text-cyan">
+          <Icon name="github" class="h-5 w-5" />
+        </a>
+        <a href={CLI_REPO} target="_blank" rel="noopener" aria-label="CLI on GitHub" class="rounded-lg border border-edge p-2 text-muted hover:border-magenta hover:text-magenta">
+          <Icon name="terminal" class="h-5 w-5" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

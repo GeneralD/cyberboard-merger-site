@@ -1,0 +1,75 @@
+---
+import { WEB_APP, GUI_REPO, CLI_REPO, CLI_INSTALL } from "../consts";
+import Icon from "./Icon.astro";
+import CodeBlock from "./CodeBlock.astro";
+---
+<section id="editions" class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+  <div class="mb-10 text-center">
+    <span class="sticker inline-flex items-center gap-2 rounded-full px-3 py-1 font-display text-[11px] uppercase tracking-[0.2em]">
+      <span class="h-1.5 w-1.5 rounded-full holo"></span>
+      <span class="holo-text">Limited · open edition</span>
+    </span>
+    <h2 class="mt-4 font-display text-3xl text-ink sm:text-5xl">PICK YOUR PACK</h2>
+    <p class="mx-auto mt-3 max-w-md text-sm text-muted">Same merge engine, two finishes. Both free, both open source. Collect them all.</p>
+  </div>
+
+  <div class="grid gap-5 lg:grid-cols-2">
+    <!-- GUI edition -->
+    <article class="card-edge relative flex flex-col overflow-hidden rounded-3xl p-6 sm:p-8">
+      <span class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rotate-45 bg-gradient-to-br from-cyan to-purple opacity-25"></span>
+      <div class="flex items-center justify-between">
+        <span class="sticker inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-cyan">
+          <Icon name="cursor" class="h-3.5 w-3.5" /> Web · Desktop
+        </span>
+        <span class="font-display text-xs text-faint">01 / GUI</span>
+      </div>
+      <h3 class="mt-5 font-display text-2xl tracking-wide text-ink">THE VISUAL EDITION</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        Drag, drop and click your way through the merge. Live LED previews on every step,
+        a 4-stage workflow, and a cyberpunk UI. Runs in the browser or as a native
+        Tauri desktop app.
+      </p>
+      <ul class="mt-5 space-y-2 text-sm text-muted">
+        <li class="flex items-center gap-2"><Icon name="sparkle" class="h-4 w-4 text-cyan" /> Point-and-click slot mapping</li>
+        <li class="flex items-center gap-2"><Icon name="eye" class="h-4 w-4 text-cyan" /> Animated previews, instant validation</li>
+        <li class="flex items-center gap-2"><Icon name="bolt" class="h-4 w-4 text-cyan" /> React 19 + Tauri v2 · Mac / Web</li>
+      </ul>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href={WEB_APP} target="_blank" rel="noopener" class="btn-cta flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm cursor-pointer">
+          Launch web app <Icon name="arrow" class="h-4 w-4" />
+        </a>
+        <a href={GUI_REPO} target="_blank" rel="noopener" class="btn-ghost flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm cursor-pointer">
+          <Icon name="github" class="h-4 w-4" /> Source
+        </a>
+      </div>
+    </article>
+
+    <!-- CLI edition -->
+    <article class="card-edge relative flex flex-col overflow-hidden rounded-3xl p-6 sm:p-8">
+      <span class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rotate-45 bg-gradient-to-br from-magenta to-amber opacity-25"></span>
+      <div class="flex items-center justify-between">
+        <span class="sticker inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-magenta">
+          <Icon name="terminal" class="h-3.5 w-3.5" /> Terminal
+        </span>
+        <span class="font-display text-xs text-faint">02 / CLI</span>
+      </div>
+      <h3 class="mt-5 font-display text-2xl tracking-wide text-ink">THE TERMINAL EDITION</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        For the keyboard-only crowd. A rich full-screen TUI with animated LED previews,
+        number-key shortcuts and back-navigation — runnable instantly with
+        <span class="text-ink">uvx</span>, no install.
+      </p>
+      <div class="mt-5">
+        <CodeBlock code={CLI_INSTALL} label="run it now" />
+      </div>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href={CLI_REPO} target="_blank" rel="noopener" class="btn-cta flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm cursor-pointer">
+          <Icon name="github" class="h-4 w-4" /> View on GitHub
+        </a>
+        <span class="flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm text-faint">
+          Python · rich · questionary
+        </span>
+      </div>
+    </article>
+  </div>
+</section>

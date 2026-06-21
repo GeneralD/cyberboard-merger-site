@@ -1,0 +1,45 @@
+---
+interface Props {
+  code: string;
+  label?: string;
+}
+const { code, label = "bash" } = Astro.props;
+---
+<div class="overflow-hidden rounded-xl border border-edge bg-bg/80">
+  <div class="flex items-center justify-between border-b border-edge px-3 py-1.5">
+    <span class="flex items-center gap-1.5 font-mono text-[11px] text-faint">
+      <span class="h-2 w-2 rounded-full bg-magenta/80"></span>
+      <span class="h-2 w-2 rounded-full bg-amber/80"></span>
+      <span class="h-2 w-2 rounded-full bg-lime/80"></span>
+      <span class="ml-1.5">{label}</span>
+    </span>
+    <button
+      type="button"
+      class="copy-btn flex items-center gap-1.5 rounded-md border border-edge-strong px-2 py-1 text-[11px] text-muted hover:border-cyan hover:text-cyan cursor-pointer"
+      data-clip={code}
+      aria-label="Copy command to clipboard"
+    >
+      <span class="copy-label">Copy</span>
+    </button>
+  </div>
+  <pre class="overflow-x-auto px-4 py-3.5 text-[12.5px] leading-relaxed"><code class="font-mono text-cyan">{code}</code></pre>
+</div>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>(".copy-btn")) {
+    btn.addEventListener("click", async () => {
+      const label = btn.querySelector<HTMLElement>(".copy-label");
+      try {
+        await navigator.clipboard.writeText(btn.dataset.clip ?? "");
+        const prev = label?.textContent ?? "Copy";
+        if (label) label.textContent = "Copied!";
+        btn.classList.add("text-cyan", "border-cyan");
+        window.setTimeout(() => {
+          if (label) label.textContent = prev;
+        }, 1600);
+      } catch {
+        if (label) label.textContent = "Press ⌘C";
+      }
+    });
+  }
+</script>

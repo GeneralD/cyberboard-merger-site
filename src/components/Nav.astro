@@ -1,0 +1,52 @@
+---
+import { WEB_APP, GUI_REPO } from "../consts";
+import Icon from "./Icon.astro";
+
+const links = [
+  { href: "#features", label: "Features" },
+  { href: "#editions", label: "Editions" },
+  { href: "#how", label: "How it works" },
+];
+---
+<header class="fixed inset-x-3 top-3 z-50 sm:inset-x-4 sm:top-4">
+  <nav
+    class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-edge bg-surface/70 px-3 py-2 backdrop-blur-md sm:px-4"
+  >
+    <a href="#top" class="flex items-center gap-2.5" aria-label="Cyberboard Merger — home">
+      <img src="/favicon.svg" alt="" width="28" height="28" class="h-7 w-7" />
+      <span class="font-display text-sm tracking-wide sm:text-base">
+        <span class="duotone">CYBER</span><span class="text-ink">BOARD</span>
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-1 md:flex">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="rounded-lg px-3 py-1.5 text-sm text-muted hover:bg-white/5 hover:text-ink"
+        >
+          {l.label}
+        </a>
+      ))}
+      <a
+        href={GUI_REPO}
+        target="_blank"
+        rel="noopener"
+        class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-muted hover:bg-white/5 hover:text-ink"
+      >
+        <Icon name="github" class="h-4 w-4" />
+        GitHub
+      </a>
+    </div>
+
+    <a
+      href={WEB_APP}
+      target="_blank"
+      rel="noopener"
+      class="btn-cta flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm cursor-pointer"
+    >
+      Launch app
+      <Icon name="arrow" class="h-4 w-4" />
+    </a>
+  </nav>
+</header>

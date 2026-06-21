@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Ticker from "../components/Ticker.astro";
+import StatsBand from "../components/StatsBand.astro";
+import Features from "../components/Features.astro";
+import Divider from "../components/Divider.astro";
+import Editions from "../components/Editions.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout>
+  <Nav />
+  <main>
+    <Hero />
+    <Ticker />
+    <StatsBand />
+    <Features />
+    <Divider label="// pick your pack" />
+    <Editions />
+    <Divider label="// assembly required" />
+    <HowItWorks />
+    <FinalCta />
+  </main>
+  <Footer />
+</Layout>

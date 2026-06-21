@@ -1,0 +1,24 @@
+---
+const steps = [
+  { n: "01", title: "Pick a base", body: "Load the CYBERBOARD R4 config you want to build on. Its keymap and settings stay intact.", color: "text-magenta", ring: "border-magenta/40" },
+  { n: "02", title: "Map the slots", body: "Assign LED pages from any source files to custom slots 1, 2 and 3 — mix and match freely.", color: "text-cyan", ring: "border-cyan/40" },
+  { n: "03", title: "Preview", body: "Scrub the fused animation frame by frame and confirm it's exactly the light show you want.", color: "text-purple", ring: "border-purple/40" },
+  { n: "04", title: "Export", body: "Save one merged JSON, flash it to your board, and watch it glow.", color: "text-amber", ring: "border-amber/40" },
+];
+---
+<section id="how" class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+  <div class="mb-10 text-center">
+    <span class="font-display text-xs uppercase tracking-[0.3em] text-lime">Assembly · 4 steps</span>
+    <h2 class="mt-2 font-display text-3xl text-ink sm:text-5xl">HOW IT WORKS</h2>
+  </div>
+
+  <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {steps.map((s) => (
+      <li class={`card-edge relative rounded-2xl border-l-2 p-5 ${s.ring}`}>
+        <div class={`font-display text-4xl ${s.color}`}>{s.n}</div>
+        <h3 class="mt-3 font-display text-lg tracking-wide text-ink">{s.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>

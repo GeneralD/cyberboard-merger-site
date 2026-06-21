@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import { WEB_APP } from "../consts";
+---
+
+<Layout title="404 — Cyberboard Merger" description="This page slipped out of the blister pack.">
+  <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-4 text-center">
+    <span class="font-display text-xs uppercase tracking-[0.3em] text-cyan">Out of stock</span>
+    <h1 class="mt-3 font-display text-7xl leading-none sm:text-9xl">
+      <span class="duotone glow-magenta">404</span>
+    </h1>
+    <p class="mt-5 max-w-md text-base text-muted">
+      This page slipped out of the blister pack. Let's get you back to the light show.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/" class="btn-cta flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base cursor-pointer">
+        Back home <Icon name="arrow" class="h-5 w-5" />
+      </a>
+      <a href={WEB_APP} target="_blank" rel="noopener" class="btn-ghost flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base cursor-pointer">
+        Launch web app
+      </a>
+    </div>
+  </main>
+</Layout>

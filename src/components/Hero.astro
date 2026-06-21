@@ -1,0 +1,67 @@
+---
+import { WEB_APP, GUI_REPO } from "../consts";
+import BlisterPack from "./BlisterPack.astro";
+import Icon from "./Icon.astro";
+---
+<section id="top" class="relative mx-auto max-w-6xl px-4 pt-28 pb-12 sm:pt-32 lg:pt-40">
+  <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
+    <!-- copy -->
+    <div class="relative z-10 text-center lg:text-left">
+      <span
+        class="sticker inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-lime"></span>
+        Open source · No login · 100% local
+      </span>
+
+      <h1 class="mt-5 font-display text-4xl leading-[0.95] tracking-tight sm:text-6xl lg:text-[4.4rem]">
+        <span class="block text-ink">MIX YOUR</span>
+        <span class="block">
+          <span class="glitch duotone glow-magenta" data-text="RGB">RGB</span>
+          <span class="text-ink"> LIGHT</span>
+        </span>
+        <span class="block text-ink">SHOW.</span>
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted lg:mx-0 sm:text-lg">
+        Cherry-pick custom LED animation pages from any number of
+        <span class="text-ink">CYBERBOARD R4</span> config files and fuse them into one —
+        visually in your browser, on the desktop, or straight from the terminal.
+      </p>
+
+      <div class="mt-7 flex flex-col items-center gap-3 sm:flex-row lg:justify-start sm:justify-center">
+        <a
+          href={WEB_APP}
+          target="_blank"
+          rel="noopener"
+          class="btn-cta flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base sm:w-auto cursor-pointer"
+        >
+          Launch web app
+          <Icon name="arrow" class="h-5 w-5" />
+        </a>
+        <a
+          href={GUI_REPO}
+          target="_blank"
+          rel="noopener"
+          class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base sm:w-auto cursor-pointer"
+        >
+          <Icon name="star" class="h-5 w-5" />
+          Star on GitHub
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs uppercase tracking-widest text-faint lg:justify-start">
+        <span class="flex items-center gap-1.5"><Icon name="cursor" class="h-4 w-4 text-magenta" /> Web</span>
+        <span class="flex items-center gap-1.5"><Icon name="download" class="h-4 w-4 text-cyan" /> Desktop</span>
+        <span class="flex items-center gap-1.5"><Icon name="terminal" class="h-4 w-4 text-purple" /> CLI</span>
+        <span class="flex items-center gap-1.5"><Icon name="globe" class="h-4 w-4 text-amber" /> 13 langs</span>
+      </div>
+    </div>
+
+    <!-- the pack -->
+    <div class="relative">
+      <div class="pointer-events-none absolute inset-0 -z-10 blur-3xl" style="background: radial-gradient(40% 50% at 50% 45%, rgba(255,45,142,0.28), transparent 70%);"></div>
+      <BlisterPack />
+    </div>
+  </div>
+</section>

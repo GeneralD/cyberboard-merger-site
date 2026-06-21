@@ -1,0 +1,18 @@
+---
+const stats = [
+  { v: "3", k: "custom slots", c: "text-magenta" },
+  { v: "1–300", k: "frames / slot", c: "text-cyan" },
+  { v: "40×5", k: "RGB LEDs", c: "text-purple" },
+  { v: "0", k: "uploads, ever", c: "text-amber" },
+];
+---
+<section class="mx-auto max-w-6xl px-4 py-10">
+  <div class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-edge bg-edge sm:grid-cols-4">
+    {stats.map((s) => (
+      <div class="halftone bg-surface px-5 py-8 text-center transition-colors hover:bg-surface-2">
+        <div class={`font-display text-4xl leading-none sm:text-5xl ${s.c}`}>{s.v}</div>
+        <div class="mt-2.5 text-[11px] uppercase tracking-[0.22em] text-faint">{s.k}</div>
+      </div>
+    ))}
+  </div>
+</section>

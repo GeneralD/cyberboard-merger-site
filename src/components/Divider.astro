@@ -1,0 +1,17 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = "" } = Astro.props;
+---
+<div class="mx-auto max-w-6xl px-4">
+  <div class="flex items-center gap-3 sm:gap-4">
+    <span class="cross"></span>
+    <div class="holo h-px flex-1 opacity-50"></div>
+    {label && (
+      <span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-faint">{label}</span>
+    )}
+    <div class="holo h-px flex-1 opacity-50"></div>
+    <span class="cross"></span>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+---
+const items = [
+  "FREE & OPEN SOURCE",
+  "NO ACCOUNT",
+  "NOTHING UPLOADED",
+  "40 × 5 RGB LEDS",
+  "MERGE · PREVIEW · EXPORT",
+  "BUILT FOR CYBERBOARD R4",
+  "WEB · DESKTOP · CLI",
+  "13 LANGUAGES",
+];
+const colors = ["text-magenta", "text-cyan", "text-purple", "text-amber", "text-lime"];
+---
+<div class="marquee relative border-y border-edge bg-surface/40 py-3" aria-hidden="true">
+  <div class="marquee__track">
+    {[0, 1].map(() =>
+      items.map((it, i) => (
+        <span class="mx-5 inline-flex items-center font-display text-sm tracking-wide sm:text-base">
+          <span class={colors[i % colors.length]}>{it}</span>
+          <span class="ml-5 text-faint">✦</span>
+        </span>
+      )),
+    )}
+  </div>
+</div>
