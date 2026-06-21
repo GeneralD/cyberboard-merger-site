@@ -1,6 +1,5 @@
-// Shared site constants. SITE_URL is a placeholder until the first Cloudflare
-// deploy reveals the real `<name>.<subdomain>.workers.dev` host (Phase 8).
-export const SITE_URL = "https://cyberboard-merger-site.workers.dev";
+// Shared site constants.
+export const SITE_URL = "https://cyberboard-merger-site.yumejustice.workers.dev";
 
 export const PRODUCT = "Cyberboard Merger";
 export const TAGLINE = "Remix your CYBERBOARD R4 LED animations";
